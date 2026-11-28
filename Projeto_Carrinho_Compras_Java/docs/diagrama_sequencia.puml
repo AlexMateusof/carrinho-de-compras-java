@@ -1,0 +1,17 @@
+@startuml
+actor Cliente
+participant "Main / Aplicação" as Main
+participant Carrinho
+participant DescontoFactory
+participant FreteStrategy
+Cliente -> Main: adicionar produtos
+Main -> Carrinho: adicionarProduto()
+Main -> DescontoFactory: criar(PERCENTUAL, 10)
+DescontoFactory --> Main: Desconto
+Main -> Carrinho: aplicarDesconto()
+Main -> Carrinho: calcularTotal()
+Carrinho -> FreteStrategy: calcular(subtotal)
+FreteStrategy --> Carrinho: valor do frete
+Carrinho --> Main: total calculado
+Main --> Cliente: exibir resumo
+@enduml

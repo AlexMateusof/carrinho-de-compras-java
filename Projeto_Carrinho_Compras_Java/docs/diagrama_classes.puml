@@ -1,0 +1,28 @@
+@startuml
+class Carrinho {
+ - itens: List<ItemCarrinho>
+ - freteStrategy: FreteStrategy
+ - desconto: Desconto
+ + adicionarProduto(produto: Produto, quantidade: int): void
+ + aplicarDesconto(desconto: Desconto): void
+ + calcularSubtotal(): double
+ + calcularFrete(): double
+ + calcularTotal(): double
+}
+class ItemCarrinho { - produto: Produto\n- quantidade: int\n+ adicionar(qtd: int): void\n+ getSubtotal(): double }
+class Produto { - nome: String\n- preco: double\n+ getNome(): String\n+ getPreco(): double }
+interface FreteStrategy { + calcular(subtotal: double): double }
+class FretePadrao
+class FreteExpresso
+interface Desconto { + aplicar(subtotal: double): double\n+ getDescricao(): String }
+class DescontoPercentual
+class DescontoFixo
+Carrinho *-- "1..*" ItemCarrinho
+ItemCarrinho --> Produto
+Carrinho --> FreteStrategy
+FreteStrategy <|.. FretePadrao
+FreteStrategy <|.. FreteExpresso
+Carrinho --> Desconto
+Desconto <|.. DescontoPercentual
+Desconto <|.. DescontoFixo
+@enduml
